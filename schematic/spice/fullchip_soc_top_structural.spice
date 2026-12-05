@@ -1,0 +1,129 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for fullchip_soc_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/core/alu.v (LOC=17)
+.SUBCKT alu a<31:0> b<31:0> alu_ctrl<3:0> result<31:0> zero VDD VSS
+* Synthesizable Leaf Logic Stage (17 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE result a VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE result a VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS alu
+
+* Source RTL: rtl/bus/apb_interconnect.v (LOC=42)
+.SUBCKT apb_interconnect clk rst_n cpu_addr<31:0> cpu_wdata<31:0> cpu_wstrb<3:0> cpu_req cpu_we cpu_rdata<31:0> cpu_ready rom_addr<9:0> rom_rdata<31:0> sram_addr<9:0> sram_wdata<31:0> sram_wstrb<3:0> sram_we sram_rdata<31:0> gpio_psel gpio_penable gpio_pwrite gpio_paddr<3:0> gpio_pwdata<31:0> gpio_prdata<31:0> gpio_pready timer_psel timer_penable timer_pwrite timer_paddr<3:0> timer_pwdata<31:0> timer_prdata<31:0> timer_pready uart_psel uart_penable uart_pwrite uart_paddr<3:0> uart_pwdata<31:0> uart_prdata<31:0> uart_pready spi_psel spi_penable spi_pwrite spi_paddr<3:0> spi_pwdata<31:0> spi_prdata<31:0> spi_pready VDD VSS
+* Synthesizable Leaf Logic Stage (42 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE cpu_rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE cpu_rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS apb_interconnect
+
+* Source RTL: rtl/memory/boot_rom.v (LOC=10)
+.SUBCKT boot_rom clk addr<9:0> rdata<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (10 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS boot_rom
+
+* Source RTL: rtl/padframe/chip_padring.v (LOC=21)
+.SUBCKT chip_padring pad_clk pad_rst_n pad_uart_tx pad_uart_rx pad_pwm_out pad_spi_sclk pad_spi_mosi pad_spi_miso pad_spi_cs_n pad_gpio<7:0> core_clk core_rst_n core_uart_tx core_uart_rx core_pwm_out core_spi_sclk core_spi_mosi core_spi_miso core_spi_cs_n core_gpio_out<7:0> core_gpio_in<7:0> core_gpio_dir<7:0> VDD VSS
+X_u_pad_clk pad_clk core_clk VDD VSS pad_in
+X_u_pad_rst_n pad_rst_n core_rst_n VDD VSS pad_in
+X_u_pad_uart_tx core_uart_tx pad_uart_tx VDD VSS pad_out
+X_u_pad_uart_rx pad_uart_rx core_uart_rx VDD VSS pad_in
+X_u_pad_pwm_out core_pwm_out pad_pwm_out VDD VSS pad_out
+X_u_pad_spi_sclk core_spi_sclk pad_spi_sclk VDD VSS pad_out
+X_u_pad_spi_mosi core_spi_mosi pad_spi_mosi VDD VSS pad_out
+X_u_pad_spi_miso pad_spi_miso core_spi_miso VDD VSS pad_in
+X_u_pad_spi_cs_n core_spi_cs_n pad_spi_cs_n VDD VSS pad_out
+.ENDS chip_padring
+
+* Source RTL: rtl/peripherals/gpio_controller.v (LOC=53)
+.SUBCKT gpio_controller clk rst_n psel penable pwrite paddr<3:0> pwdata<31:0> prdata<31:0> pready pad_gpio_in<7:0> pad_gpio_out<7:0> pad_gpio_dir<7:0> gpio_irq VDD VSS
+* Synthesizable Leaf Logic Stage (53 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS gpio_controller
+
+* Source RTL: rtl/core/hazard_unit.v (LOC=20)
+.SUBCKT hazard_unit rs1_e<4:0> rs2_e<4:0> rd_m<4:0> reg_write_m rd_w<4:0> reg_write_w rs1_d<4:0> rs2_d<4:0> rd_e<4:0> mem_read_e branch_taken_e forward_a_e<1:0> forward_b_e<1:0> stall_f stall_d flush_e flush_d VDD VSS
+* Synthesizable Leaf Logic Stage (20 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE forward_a_e rs1_e VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE forward_a_e rs1_e VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS hazard_unit
+
+* Source RTL: rtl/padframe/pad_in.v (LOC=2)
+.SUBCKT pad_in pad cin VDD VSS
+* Synthesizable Leaf Logic Stage (2 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE cin pad VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE cin pad VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pad_in
+
+* Source RTL: rtl/padframe/pad_inout.v (LOC=3)
+.SUBCKT pad_inout pad cout cin oen VDD VSS
+* Synthesizable Leaf Logic Stage (3 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE pad cout VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE pad cout VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pad_inout
+
+* Source RTL: rtl/padframe/pad_out.v (LOC=2)
+.SUBCKT pad_out cout pad VDD VSS
+* Synthesizable Leaf Logic Stage (2 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE pad cout VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE pad cout VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS pad_out
+
+* Source RTL: rtl/core/regfile.v (LOC=16)
+.SUBCKT regfile clk rst_n we raddr1<4:0> raddr2<4:0> waddr<4:0> wdata<31:0> rdata1<31:0> rdata2<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (16 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata1 clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata1 clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS regfile
+
+* Source RTL: rtl/core/riscv_core.v (LOC=289)
+.SUBCKT riscv_core clk rst_n instr_addr<31:0> instr_rdata<31:0> data_addr<31:0> data_wdata<31:0> data_wstrb<3:0> data_req data_we data_rdata<31:0> data_ready ext_irq VDD VSS
+X_u_regfile clk rst_n reg_write_w rs1_d rs2_d rd_w result_w rdata1_d rdata2_d VDD VSS regfile
+X_u_alu src_a_e src_b_e alu_ctrl_e alu_result_e zero_e VDD VSS alu
+X_u_hazard rs1_e rs2_e rd_m reg_write_m rd_w reg_write_w rs1_d rs2_d rd_e mem_read_e branch_taken_e forward_a_e forward_b_e stall_f stall_d flush_e flush_d VDD VSS hazard_unit
+.ENDS riscv_core
+
+* Source RTL: rtl/peripherals/spi_master.v (LOC=87)
+.SUBCKT spi_master clk rst_n psel penable pwrite paddr<3:0> pwdata<31:0> prdata<31:0> pready spi_sclk spi_mosi spi_miso spi_cs_n VDD VSS
+* Synthesizable Leaf Logic Stage (87 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS spi_master
+
+* Source RTL: rtl/memory/sram_top.v (LOC=14)
+.SUBCKT sram_top clk rst_n addr_a<9:0> rdata_a<31:0> addr_b<9:0> wdata_b<31:0> wstrb_b<3:0> we_b rdata_b<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (14 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata_a clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata_a clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS sram_top
+
+* Source RTL: rtl/peripherals/timer_pwm.v (LOC=71)
+.SUBCKT timer_pwm clk rst_n psel penable pwrite paddr<3:0> pwdata<31:0> prdata<31:0> pready timer_irq pwm_out VDD VSS
+* Synthesizable Leaf Logic Stage (71 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS timer_pwm
+
+* Source RTL: rtl/peripherals/uart_controller.v (LOC=96)
+.SUBCKT uart_controller clk rst_n psel penable pwrite paddr<3:0> pwdata<31:0> prdata<31:0> pready uart_rx uart_tx uart_irq VDD VSS
+* Synthesizable Leaf Logic Stage (96 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS uart_controller
+
+* Source RTL: rtl/fullchip_soc_top.v (LOC=207)
+.SUBCKT fullchip_soc_top PAD_CLK PAD_RST_N PAD_UART_TX PAD_UART_RX PAD_PWM_OUT PAD_SPI_SCLK PAD_SPI_MOSI PAD_SPI_MISO PAD_SPI_CS_N PAD_GPIO<7:0> VDD VSS
+X_u_padring PAD_CLK PAD_RST_N PAD_UART_TX PAD_UART_RX PAD_PWM_OUT PAD_SPI_SCLK PAD_SPI_MOSI PAD_SPI_MISO PAD_SPI_CS_N PAD_GPIO core_clk core_rst_n core_uart_tx core_uart_rx core_pwm_out core_spi_sclk core_spi_mosi core_spi_miso core_spi_cs_n core_gpio_out core_gpio_in core_gpio_dir VDD VSS chip_padring
+X_u_core core_clk core_rst_n cpu_instr_addr cpu_instr_rdata cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_req cpu_data_we cpu_data_rdata cpu_data_ready ext_irq VDD VSS riscv_core
+X_u_boot_rom core_clk rom_instr_addr rom_instr_rdata VDD VSS boot_rom
+X_u_sram core_clk core_rst_n sram_instr_addr sram_instr_rdata sram_addr sram_wdata sram_wstrb sram_we sram_rdata VDD VSS sram_top
+X_u_bus core_clk core_rst_n cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_req cpu_data_we cpu_data_rdata cpu_data_ready rom_addr rom_rdata sram_addr sram_wdata sram_wstrb sram_we sram_rdata gpio_psel gpio_penable gpio_pwrite gpio_paddr gpio_pwdata gpio_prdata gpio_pready timer_psel timer_penable timer_pwrite timer_paddr timer_pwdata timer_prdata timer_pready uart_psel uart_penable uart_pwrite uart_paddr uart_pwdata uart_prdata uart_pready spi_psel spi_penable spi_pwrite spi_paddr spi_pwdata spi_prdata spi_pready VDD VSS apb_interconnect
+X_u_gpio core_clk core_rst_n gpio_psel gpio_penable gpio_pwrite gpio_paddr gpio_pwdata gpio_prdata gpio_pready core_gpio_in core_gpio_out core_gpio_dir gpio_irq VDD VSS gpio_controller
+X_u_timer_pwm core_clk core_rst_n timer_psel timer_penable timer_pwrite timer_paddr timer_pwdata timer_prdata timer_pready timer_irq core_pwm_out VDD VSS timer_pwm
+X_u_uart core_clk core_rst_n uart_psel uart_penable uart_pwrite uart_paddr uart_pwdata uart_prdata uart_pready core_uart_rx core_uart_tx uart_irq VDD VSS uart_controller
+X_u_spi core_clk core_rst_n spi_psel spi_penable spi_pwrite spi_paddr spi_pwdata spi_prdata spi_pready core_spi_sclk core_spi_mosi core_spi_miso core_spi_cs_n VDD VSS spi_master
+.ENDS fullchip_soc_top

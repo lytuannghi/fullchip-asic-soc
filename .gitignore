@@ -18,3 +18,18 @@ __pycache__/
 sim/cocotb_build/
 results.xml
 *.xml
+# Simulation & Synthesis Artifacts
+*.vvp
+*.vcd
+*.fst
+*.ghw
+sim/waves/
+sim/*.log
+sim/*.vvp
+sim/results.xml
+sim_build/
+__pycache__/
+*.pyc
+.env
+*GIAI_THICH*
+output/*.vcd

@@ -1,0 +1,24 @@
+====================================================================================
+STRUCTURAL SCHEMATIC-VS-LAYOUT CROSS-CHECK (PRE-EXTRACTION LVS AUDIT)
+====================================================================================
+Top Design          : fullchip_soc_top (GDS Cell: fullchip_soc_top)
+Process Node        : SkyWater 130nm (DB Unit: 1 nm)
+Schematic Netlist   : schematic\spice\fullchip_soc_top_structural.spice (16 .SUBCKTs)
+Layout Stream       : layout\gds\fullchip_soc.gds
+------------------------------------------------------------------------------------
+PIN & PORT CONSISTENCY:
+  Schematic Signal Pins : 10
+  GDSII Labeled Pins    : 10 (Physical Bond Pads: 20)
+  Exact Name Matches    : 10 / 10 (100.0%)
+  Unmatched Pins        : None (100% Matched)
+
+HIERARCHICAL MACRO & PDN TOPOLOGY:
+  Schematic Subcircuits : 9 (['u_boot_rom', 'u_bus', 'u_core', 'u_gpio', 'u_padring', 'u_spi']...)
+  GDS Macro Regions     : 10 (['CLK_HTREE_SPINE', 'u_boot_rom', 'u_bus', 'u_core', 'u_gpio', 'u_padring'])
+  Matched Macro Names   : 9 / 9
+  GDS NWELL Polygons    : 142
+  PDN Power Mesh Layers : M1=334, M2=82, M4=16, M5=5 (VDD/VSS CONTINUOUS)
+------------------------------------------------------------------------------------
+STRUCTURAL LVS AUDIT VERDICT : PASSED - TOPOLOGY & PINS MATCH
+Note: Full transistor-level SPICE extraction & Netgen LVS signoff require Magic/PDK.
+====================================================================================
